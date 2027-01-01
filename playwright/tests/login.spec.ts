@@ -7,8 +7,10 @@ test.beforeAll(async ({request}) => {
     expect(response.ok()).toBeTruthy();
 });
 
-test('login test', async ({page}) => {
-    await login(page, users.batman);
-    await expect(page).toHaveURL('http://localhost:8080/planetarium');
-    await expect(page).toHaveTitle('Home');
-});
+for(const user of [users.batman,users.superman]){
+    test(`${user.username} can be logged in`, async ({page}) => {
+        await login(page, user);
+        await expect(page).toHaveURL('http://localhost:8080/planetarium');
+        await expect(page).toHaveTitle('Home');
+    });
+}
