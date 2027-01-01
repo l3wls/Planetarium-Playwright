@@ -5,7 +5,7 @@ import {deleteMoon} from '../helpers/delete-moon.js';
 
 test.beforeEach(async ({request}) => {
     const response = await request.post('http://localhost:8080/reset');
-    expect(response.ok()).toBeTruthy
+    expect(response.ok()).toBeTruthy();
 });
 
 for(const user of [users.batman, users.superman]){
